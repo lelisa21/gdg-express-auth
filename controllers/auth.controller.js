@@ -14,7 +14,7 @@ export const signUp = async (req, res, next) => {
   try {
     const { full_name, email, password } = req.body;
     if (!full_name || !email || !password) {
-      const error = new Error("ful_name,email,password required");
+      const error = new Error("full_name,email,password required");
       error.statusCode = 400;
       throw error;
     }
