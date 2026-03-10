@@ -56,13 +56,13 @@ export const signUp = async (req, res, next) => {
       maxAge: 60000 * 15,
       sameSite: "lax",
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: process.env.development.local.NODE_ENV === "production",
     });
     res.cookie("refresh_token", refresh_token, {
       maxAge: 60000 * 60 * 24 * 7,
       sameSite: "lax",
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: process.env.development.local.NODE_ENV === "production",
     });
     const hashed_refresh_token = crypto
       .createHash("sha256")
@@ -148,13 +148,13 @@ export const signIn = async (req, res, next) => {
       maxAge: 60000 * 15,
       sameSite: "lax",
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: process.env.development.local.NODE_ENV === "production",
     });
     res.cookie("refresh_token", refresh_token, {
       maxAge: 60000 * 60 * 24 * 7,
       sameSite: "lax",
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: process.env.development.local.NODE_ENV === "production",
     });
     let expires_at = new Date();
     expires_at.setDate(expires_at.getDate() + 90);
@@ -204,7 +204,7 @@ export const refreshToken = async (req, res, next) => {
       maxAge:60000 * 15,
       httpOnly:true,
       sameSite:"lax",
-      secure:process.env.NODE_ENV === "production"
+      secure:process.env.development.local.NODE_ENV === "production"
     })
     res.status(201).json({success:true,data:{
       access_token
@@ -231,7 +231,11 @@ export const logout = async(req,res, next) => {
     })
 
     res.clearCookie("access_token");
-    res.clearCookie("refresh_token");
+    res.clearCookie("refresh_token" , {
+        httpOnly:true,
+        sameSite:"lax",
+        secure:process.env.development.local.NODE_ENV === "production"
+    });
      res.status(200).json({
         success:true,
         message:"Logged out successfully"

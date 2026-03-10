@@ -19,8 +19,6 @@ export const authenticateAccessToken = async ( req, res, next) => {
       error.statusCode = 401;
       throw error;
     }
-
-    
     req.user = user;
     next()
   } catch (err) {
